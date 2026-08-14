@@ -1,0 +1,25 @@
+# Virtual environments
+.venv/
+ns_ai_env/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data
+data/
+
+# Database
+database/*.db
+
+# ML models
+models/*.joblib
+
+# OS
+.DS_Store

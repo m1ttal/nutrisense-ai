@@ -1,0 +1,12 @@
+streamlit
+pandas
+numpy
+sqlalchemy
+requests
+fastapi
+uvicorn
+pyarrow
+scikit-learn
+joblib
+jupyter
+ipykernel
