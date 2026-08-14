@@ -50,51 +50,6 @@ Nutrition Analysis
 
 The machine learning component operates separately within the recommendation pipeline to estimate the health score associated with food items from their nutritional features.
 
-## Machine Learning Component
-
-A **Random Forest Regression** model is trained using 12 nutritional features:
-
-* Calories
-* Protein
-* Fat
-* Carbohydrates
-* Fiber
-* Sugar
-* Sodium
-* Calcium
-* Iron
-* Vitamin C
-* Saturated Fat
-* Cholesterol
-
-The model is trained to estimate the `health_score` provided in the source dataset.
-
-### Model Configuration
-
-| Parameter                |                    Value |
-| ------------------------ | -----------------------: |
-| Algorithm                | Random Forest Regression |
-| Number of trees          |                      150 |
-| Maximum tree depth       |                       12 |
-| Minimum samples per leaf |                        3 |
-| Train/Test split         |                    80/20 |
-| Cross-validation         |                   5-fold |
-
-### Evaluation
-
-On the held-out test set, the model achieved:
-
-| Metric                 | Result |
-| ---------------------- | -----: |
-| MAE                    |  0.014 |
-| RMSE                   |  0.228 |
-| R²                     |  0.999 |
-| Rounded Score Accuracy | 99.38% |
-
-The model achieved a mean cross-validation (R^2) of approximately **1.000** across five folds.
-
-> **Note:** The machine learning model predicts the `health_score` already provided in the source dataset. Therefore, these metrics measure how accurately the model reproduces the dataset's existing health-score values; they should not be interpreted as independent validation of the health-score definition itself.
-
 ## Dataset
 
 The project uses the **Global Food & Nutrition Database 2026** dataset from Kaggle.
@@ -255,6 +210,51 @@ streamlit run frontend/Home.py
 ```
 
 The Streamlit application will open in the browser.
+
+## Machine Learning Component
+
+A **Random Forest Regression** model is trained using 12 nutritional features:
+
+* Calories
+* Protein
+* Fat
+* Carbohydrates
+* Fiber
+* Sugar
+* Sodium
+* Calcium
+* Iron
+* Vitamin C
+* Saturated Fat
+* Cholesterol
+
+The model is trained to estimate the `health_score` provided in the source dataset.
+
+### Model Configuration
+
+| Parameter                |                    Value |
+| ------------------------ | -----------------------: |
+| Algorithm                | Random Forest Regression |
+| Number of trees          |                      150 |
+| Maximum tree depth       |                       12 |
+| Minimum samples per leaf |                        3 |
+| Train/Test split         |                    80/20 |
+| Cross-validation         |                   5-fold |
+
+### Evaluation
+
+On the held-out test set, the model achieved:
+
+| Metric                 | Result |
+| ---------------------- | -----: |
+| MAE                    |  0.014 |
+| RMSE                   |  0.228 |
+| R²                     |  0.999 |
+| Rounded Score Accuracy | 99.38% |
+
+The model achieved a mean cross-validation (R^2) of approximately **1.000** across five folds.
+
+> **Note:** The machine learning model predicts the `health_score` already provided in the source dataset. Therefore, these metrics measure how accurately the model reproduces the dataset's existing health-score values; they should not be interpreted as independent validation of the health-score definition itself.
 
 ## Model Training
 
