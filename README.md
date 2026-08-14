@@ -1,7 +1,149 @@
-NutriSense AI analyzes meals to evaluate their nutritional content, identify nutrient deficiencies, and recommend suitable foods to address those gaps. The system achieves this through nutritional data analysis, machine learning, and an intelligent recommendation engine.
+# NutriSense AI
 
+**Nutrition Analysis and Food Recommendation System**
 
-NutriSense-AI/
+NutriSense AI is an end-to-end nutrition intelligence application that analyzes user-defined meals, evaluates their nutritional composition, identifies potential nutrient deficiencies, and provides food recommendations and meal-plan suggestions.
+
+The system combines **nutritional calculations, rule-based decision logic, a Random Forest regression model, a SQLite database, FastAPI, and Streamlit** into a single application workflow.
+
+## Key Features
+
+* **Food Search** — Search and retrieve nutritional information for foods from the processed food database.
+* **Meal Analysis** — Analyze the nutritional composition of user-defined meals based on food quantities.
+* **Nutrition Score** — Calculate a meal-level nutrition score based on selected nutrient targets.
+* **Deficiency Detection** — Identify nutrients consumed below the configured deficiency threshold.
+* **Food Recommendations** — Recommend foods that can help address identified nutritional gaps.
+* **Meal-Plan Generation** — Generate food suggestions based on the nutritional requirements identified during meal analysis.
+* **Machine Learning** — Random Forest regression model for estimating the dataset-provided health score from 12 nutritional features.
+* **REST API** — FastAPI backend providing nutrition and food-related services.
+* **Interactive Frontend** — Streamlit interface for interacting with the complete system.
+
+## System Workflow
+
+```text
+Food Database
+     │
+     ▼
+Data Preprocessing
+     │
+     ▼
+SQLite Database
+     │
+     ├──────────────► Food Search
+     │
+     ▼
+Meal Construction
+     │
+     ▼
+Nutrition Analysis
+     │
+     ├──► Nutrition Score
+     ├──► Deficiency Detection
+     └──► Nutritional Gaps
+              │
+              ▼
+      Food Recommendation
+              │
+              ▼
+       Meal-Plan Generation
+```
+
+The machine learning component operates separately within the recommendation pipeline to estimate the health score associated with food items from their nutritional features.
+
+## Machine Learning Component
+
+A **Random Forest Regression** model is trained using 12 nutritional features:
+
+* Calories
+* Protein
+* Fat
+* Carbohydrates
+* Fiber
+* Sugar
+* Sodium
+* Calcium
+* Iron
+* Vitamin C
+* Saturated Fat
+* Cholesterol
+
+The model is trained to estimate the `health_score` provided in the source dataset.
+
+### Model Configuration
+
+| Parameter                |                    Value |
+| ------------------------ | -----------------------: |
+| Algorithm                | Random Forest Regression |
+| Number of trees          |                      150 |
+| Maximum tree depth       |                       12 |
+| Minimum samples per leaf |                        3 |
+| Train/Test split         |                    80/20 |
+| Cross-validation         |                   5-fold |
+
+### Evaluation
+
+On the held-out test set, the model achieved:
+
+| Metric                 | Result |
+| ---------------------- | -----: |
+| MAE                    |  0.014 |
+| RMSE                   |  0.228 |
+| R²                     |  0.999 |
+| Rounded Score Accuracy | 99.38% |
+
+The model achieved a mean cross-validation (R^2) of approximately **1.000** across five folds.
+
+> **Note:** The machine learning model predicts the `health_score` already provided in the source dataset. Therefore, these metrics measure how accurately the model reproduces the dataset's existing health-score values; they should not be interpreted as independent validation of the health-score definition itself.
+
+## Dataset
+
+The project uses the **Global Food & Nutrition Database 2026** dataset from Kaggle.
+
+The dataset provides food-level nutritional information, including the nutritional variables used by the application and the dataset-provided `health_score`.
+
+After preprocessing and cleaning, the project uses **37,781 food records**.
+
+The original dataset is available at:
+
+https://www.kaggle.com/datasets/ahsanneural/global-food-and-nutrition-database-2026
+
+## Technology Stack
+
+### Backend
+
+* Python
+* FastAPI
+* Uvicorn
+* SQLAlchemy
+* SQLite
+
+### Data Processing
+
+* Pandas
+* NumPy
+* PyArrow
+
+### Machine Learning
+
+* Scikit-learn
+* Random Forest Regression
+* Joblib
+
+### Frontend
+
+* Streamlit
+
+### Development
+
+* Jupyter
+* Python virtual environment
+* Git/GitHub
+
+## Project Structure
+
+```text
+
+nutrisense-ai/
 │
 │
 ├── app/
@@ -23,6 +165,7 @@ NutriSense-AI/
 │
 ├── scripts/
 │   └── load_foods.py
+|   └── train_recommendation_model.py
 │
 ├── frontend/
 │   ├── Home.py
@@ -48,88 +191,100 @@ NutriSense-AI/
 ├── notebooks/
 │
 └── docs/
+```
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/<your-username>/nutrisense-ai.git
+cd nutrisense-ai
+```
+
+Create and activate a virtual environment:
+
+### Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+### Linux/macOS
+
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
+Install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running the Application
+
+### 1. Start the FastAPI Backend
+
+From the project root:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+The API will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+Interactive API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 2. Start the Streamlit Frontend
+
+In a separate terminal:
+
+```bash
+streamlit run frontend/Home.py
+```
+
+The Streamlit application will open in the browser.
+
+## Model Training
+
+The recommendation model can be trained using:
+
+```bash
+python scripts/train_recommendation_model.py
+```
+
+The script:
+
+1. Loads the processed food dataset.
+2. Selects the 12 nutritional features.
+3. Splits the data into training and testing sets.
+4. Trains the Random Forest regression model.
+5. Evaluates the model using MAE, RMSE, and (R^2).
+6. Compares the model with a mean-value baseline.
+7. Performs 5-fold cross-validation.
+8. Saves the trained model using Joblib.
 
 
+## Author
 
-1. Problem Statement
+**Sahil Mittal**
 
-Users often lack a simple way to understand the nutritional quality of their meals, identify nutrient deficiencies, and choose suitable foods to improve them.
+B.Sc. (Hons.) Data Science & Artificial Intelligence
+Indian Institute of Technology Guwahati
 
-2. Objectives
-Analyze meal nutritional content.
-Calculate a nutrition score.
-Detect nutrient deficiencies.
-Recommend suitable foods.
-Generate a simple meal plan.
-Use ML to improve food-quality scoring.
-3. System Architecture
+---
 
-Dataset → Data Processing → SQLite Database → FastAPI Backend → ML + Recommendation Engine → Streamlit Frontend
+## License
 
-4. Technologies Used
-Python
-Pandas, NumPy, PyArrow
-SQLite + SQLAlchemy
-FastAPI + Uvicorn
-Scikit-learn + Joblib
-Streamlit
-Jupyter Notebook
-5. Where AI/ML is Used
-
-A Random Forest Regression model predicts the health score of foods using 12 nutritional features. The predicted score is combined with rule-based factors to generate the final food recommendation score.
-
-6. Methodology / Workflow
-Load and preprocess food data.
-Store 37,781 foods in the database.
-User searches and builds a meal.
-Nutrition values are calculated based on quantity.
-Nutrition score is calculated.
-Nutrient deficiencies are identified.
-Suitable foods are filtered and ranked.
-ML and rule-based scores are combined.
-A meal plan is generated from the recommendations.
-7. ML Model & Evaluation
-
-Model: Random Forest Regressor
-Features: 12 nutritional features
-Training: 30,224 samples
-Testing: 7,557 samples
-
-Metric	Result
-MAE	0.014
-RMSE	0.228
-R²	0.999
-Rounded Score Accuracy	99.38%
-5-Fold CV R²	1.000 ± 0.000
-8. Frontend Pages
-
-Three Streamlit pages were developed:
-
-🏠 Home — project overview and key statistics.
-🔍 Search Foods — search and view food information.
-🍽️ Meal Analyzer — analyze meals, deficiencies, recommendations, and meal plans.
-9. Results
-
-The system successfully:
-
-Analyzes meals and calculates nutritional values.
-Identifies nutrient deficiencies.
-Provides ranked food recommendations.
-Generates meal plans covering multiple deficiencies.
-Integrates an ML-based food-quality prediction component.
-10. Limitations
-Health score depends on the available dataset.
-Recommendations are based primarily on nutritional information.
-Individual dietary requirements are not personalized.
-The system does not account for medical conditions or allergies.
-ML performance is very high because the target health score is strongly related to the nutritional features.
-11. Future Scope
-Personalized recommendations based on age, goals, and dietary preferences.
-Allergy and dietary-restriction support.
-Larger and more diverse food datasets.
-More advanced recommendation/AI models.
-User profiles and historical meal tracking.
-Mobile application integration.
-12. Conclusion
-
-NutriSense AI provides an end-to-end nutrition intelligence system that combines nutritional analysis, rule-based recommendations, and machine learning to help users understand their meals and make better food choices
+This project was developed for academic and educational purposes.
