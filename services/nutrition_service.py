@@ -1,7 +1,6 @@
 """
 nutrition_service.py
 
-Business logic for meal nutrition analysis.
 """
 
 from services.food_service import get_foods

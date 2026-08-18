@@ -25,9 +25,7 @@ from sklearn.model_selection import (
 from sklearn.pipeline import Pipeline
 
 
-# =============================================================================
 # Paths
-# =============================================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -46,9 +44,7 @@ MODEL_PATH = (
 )
 
 
-# =============================================================================
 # Features
-# =============================================================================
 
 FEATURES = [
     "calories",
@@ -66,9 +62,7 @@ FEATURES = [
 ]
 
 
-# =============================================================================
 # Load Dataset
-# =============================================================================
 
 def load_data() -> pd.DataFrame:
     """Load and validate the processed food dataset."""
@@ -96,9 +90,7 @@ def load_data() -> pd.DataFrame:
     return df[required_columns].copy()
 
 
-# =============================================================================
 # Build Model
-# =============================================================================
 
 def build_model():
     """Create the Random Forest regression pipeline."""
@@ -123,9 +115,7 @@ def build_model():
     )
 
 
-# =============================================================================
 # Train and Evaluate
-# =============================================================================
 
 def train_model(df: pd.DataFrame):
     """Train and evaluate the food quality prediction model."""
@@ -133,9 +123,7 @@ def train_model(df: pd.DataFrame):
     X = df[FEATURES]
     y = df["health_score"]
 
-    # -------------------------------------------------------------------------
     # Train/Test Split
-    # -------------------------------------------------------------------------
 
     X_train, X_test, y_train, y_test = train_test_split(
         X,
@@ -153,9 +141,7 @@ def train_model(df: pd.DataFrame):
 
     predictions = model.predict(X_test)
 
-    # -------------------------------------------------------------------------
     # Test Metrics
-    # -------------------------------------------------------------------------
 
     mae = mean_absolute_error(
         y_test,
@@ -172,9 +158,7 @@ def train_model(df: pd.DataFrame):
         predictions,
     )
 
-    # -------------------------------------------------------------------------
     # Rounded Score Accuracy
-    # -------------------------------------------------------------------------
 
     rounded_predictions = predictions.round()
 
@@ -182,9 +166,7 @@ def train_model(df: pd.DataFrame):
         rounded_predictions == y_test.to_numpy()
     ).mean()
 
-    # -------------------------------------------------------------------------
     # Baseline
-    # -------------------------------------------------------------------------
 
     baseline_prediction = y_train.mean()
 
@@ -202,9 +184,7 @@ def train_model(df: pd.DataFrame):
         baseline_predictions,
     )
 
-    # -------------------------------------------------------------------------
     # 5-Fold Cross Validation
-    # -------------------------------------------------------------------------
 
     kfold = KFold(
         n_splits=5,
@@ -224,9 +204,7 @@ def train_model(df: pd.DataFrame):
     cv_mean = cv_scores.mean()
     cv_std = cv_scores.std()
 
-    # -------------------------------------------------------------------------
     # Print Results
-    # -------------------------------------------------------------------------
 
     print("=" * 65)
     print("NutriSense AI - Recommendation Model Evaluation")
@@ -266,9 +244,7 @@ def train_model(df: pd.DataFrame):
     return model
 
 
-# =============================================================================
 # Save Model
-# =============================================================================
 
 def save_model(model):
     """Save the trained model and feature list."""
@@ -289,9 +265,7 @@ def save_model(model):
     print(f"\nModel saved to: {MODEL_PATH}")
 
 
-# =============================================================================
 # Main
-# =============================================================================
 
 def main():
 

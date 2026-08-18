@@ -14,9 +14,7 @@ st.title("🔍 Search Foods")
 st.caption("Search the NutriSense food database and explore nutritional information.")
 
 
-# ==========================================================
 # Search
-# ==========================================================
 
 query = st.text_input(
     "Food name",
@@ -39,9 +37,7 @@ if st.button("🔍 Search", type="primary"):
     st.session_state.search_results = foods
 
 
-# ==========================================================
 # Results
-# ==========================================================
 
 if "search_results" in st.session_state:
 
@@ -58,9 +54,7 @@ if "search_results" in st.session_state:
         st.metric("Database", "NutriSense")
 
 
-    # ------------------------------------------------------
     # Food Table
-    # ------------------------------------------------------
 
     st.subheader("📋 Results")
 

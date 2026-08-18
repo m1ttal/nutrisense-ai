@@ -13,9 +13,7 @@ sys.path.append(
 from utils import search_food, analyze_meal
 
 
-# ==========================================================
 # Page Configuration
-# ==========================================================
 
 st.set_page_config(
     page_title="Meal Analyzer",
@@ -24,9 +22,7 @@ st.set_page_config(
 )
 
 
-# ==========================================================
 # Page Header
-# ==========================================================
 
 st.title("🍽️ Meal Analyzer")
 
@@ -36,17 +32,14 @@ st.caption(
 )
 
 
-# ==========================================================
 # Session State
-# ==========================================================
 
 if "meal" not in st.session_state:
     st.session_state.meal = []
 
 
-# ==========================================================
 # Add Foods
-# ==========================================================
+
 
 st.subheader("🔍 Add Foods")
 
@@ -108,9 +101,7 @@ elif query.strip():
     )
 
 
-# ==========================================================
 # Current Meal
-# ==========================================================
 
 st.divider()
 
@@ -166,9 +157,7 @@ else:
         )
 
 
-# ==========================================================
 # Analyze Meal
-# ==========================================================
 
 if st.session_state.meal and analyze_button:
 
@@ -195,9 +184,7 @@ if st.session_state.meal and analyze_button:
             )
 
 
-# ==========================================================
 # Analysis Results
-# ==========================================================
 
 if st.session_state.get("analysis_result"):
 
@@ -207,9 +194,7 @@ if st.session_state.get("analysis_result"):
 
     st.header("📊 Nutrition Analysis")
 
-    # ======================================================
     # Nutrition Score
-    # ======================================================
 
     nutrition_score = result.get(
         "nutrition_score",
@@ -246,9 +231,7 @@ if st.session_state.get("analysis_result"):
         )
 
 
-    # ======================================================
     # Nutrition Summary
-    # ======================================================
 
     nutrition = result.get(
         "nutrition",
@@ -286,9 +269,7 @@ if st.session_state.get("analysis_result"):
             )
 
 
-    # ======================================================
     # Deficiencies
-    # ======================================================
 
     deficiencies = result.get(
         "deficiencies",
@@ -325,9 +306,7 @@ if st.session_state.get("analysis_result"):
         )
 
 
-    # ======================================================
     # Recommendations
-    # ======================================================
 
     recommendations = result.get(
         "recommendations",
@@ -369,9 +348,7 @@ if st.session_state.get("analysis_result"):
         )
 
 
-    # ======================================================
     # Meal Plan
-    # ======================================================
 
     meal_plan = result.get(
         "meal_plan",

@@ -27,9 +27,7 @@ from config.recommendation_constants import (
 )
 
 
-# =============================================================================
 # Configuration
-# =============================================================================
 
 NUTRIENT_COLUMNS = {
     "protein_g": Food.protein_g,
@@ -43,9 +41,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = PROJECT_ROOT / "models" / "recommendation_model.joblib"
 
 
-# =============================================================================
 # ML Model
-# =============================================================================
 
 def load_ml_model():
     """Load the trained ML recommendation model."""
@@ -89,9 +85,7 @@ def predict_ml_scores(foods: list) -> dict:
     }
 
 
-# =============================================================================
 # Food Filtering
-# =============================================================================
 
 def is_suitable_food(food) -> bool:
     """Return True when the food is suitable for recommendation."""
@@ -111,9 +105,7 @@ def is_suitable_food(food) -> bool:
     )
 
 
-# =============================================================================
 # Nutrient Density
-# =============================================================================
 
 def calculate_nutrient_density(food, nutrient: str) -> float:
     """Calculate nutrient amount per 100 calories."""
@@ -127,9 +119,7 @@ def calculate_nutrient_density(food, nutrient: str) -> float:
     return min((value / calories) * 100, 50.0)
 
 
-# =============================================================================
 # Recommendation Score
-# =============================================================================
 
 def calculate_recommendation_score(
     food,
@@ -173,9 +163,7 @@ def calculate_recommendation_score(
     )
 
 
-# =============================================================================
 # Recommendations by Nutrient
-# =============================================================================
 
 def recommend_foods(
     deficiencies: list,
@@ -268,9 +256,7 @@ def recommend_foods(
         db.close()
 
 
-# =============================================================================
 # Merge Recommendations
-# =============================================================================
 
 def merge_recommendations(
     recommendations: dict,
@@ -314,9 +300,7 @@ def merge_recommendations(
     return list(merged.values())
 
 
-# =============================================================================
 # Final Recommendations
-# =============================================================================
 
 def get_final_recommendations(
     deficiencies: list,
@@ -345,7 +329,6 @@ def get_final_recommendations(
     selected = {}
     selected_ids = set()
 
-    # Guarantee coverage for each deficient nutrient.
     for deficiency in deficiencies:
 
         nutrient = deficiency["nutrient"]
